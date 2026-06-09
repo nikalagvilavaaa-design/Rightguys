@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIKA TMG — Right Guys</title>
+  
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body.profile-page{min-height:100vh;background:#020304;color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body.profile-page:before{content:"";position:fixed;inset:0;background:
+radial-gradient(circle at 20% 12%,rgba(90,160,255,.14),transparent 25%),
+radial-gradient(circle at 85% 40%,rgba(120,255,235,.10),transparent 28%),
+radial-gradient(circle at 55% 80%,rgba(170,70,255,.12),transparent 25%),
+linear-gradient(135deg,#05070c,#000 58%,#040404);z-index:-3}
+body.profile-page:after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,transparent,black 10%,black 85%,transparent);z-index:-2}
+.profile-nav{width:min(1560px,94%);height:68px;margin:20px auto 34px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.22);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(20px);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.profile-nav a{color:#fff;text-decoration:none;font-weight:950;letter-spacing:.02em}
+.profile-wrap{width:min(1560px,94%);margin:0 auto 42px;display:grid;grid-template-columns:560px 1fr;gap:70px;align-items:center}
+.profile-photo-card{height:760px;border-radius:36px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.32);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:0 35px 110px rgba(0,0,0,.72),0 0 38px rgba(150,210,255,.10),inset 0 1px 0 rgba(255,255,255,.35)}
+.profile-photo-card:before{content:"RIGHT\A GUYS";white-space:pre;position:absolute;inset:35px;color:rgba(255,255,255,.055);font-size:132px;line-height:.75;font-weight:1000;letter-spacing:-.08em;z-index:1}
+.profile-photo-card img{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:contrast(1.1) saturate(1.05) brightness(1.04)}
+.profile-content{min-width:0}
+.profile-kicker{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:0 0 36px rgba(180,220,255,.16),inset 0 1px 0 rgba(255,255,255,.32);font-weight:950;letter-spacing:.045em}
+.profile-kicker:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 22px #fff}
+.profile-title{font-size:clamp(64px,7.1vw,128px);line-height:.82;margin:34px 0 26px;font-weight:1000;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 30px rgba(255,255,255,.16)}
+.profile-story{max-width:900px;color:rgba(255,255,255,.84);font-size:20px;line-height:1.72;text-align:left}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:22px;margin:34px 0 30px;perspective:1200px}
+.stat-box{min-height:132px;position:relative;display:grid;grid-template-columns:74px 1fr;align-items:center;gap:18px;padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.20);overflow:hidden;transition:.35s ease}
+.stat-box:nth-child(1){box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 35px rgba(52,122,255,.18),inset 0 1px 0 rgba(255,255,255,.22)}
+.stat-box:nth-child(2){box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 35px rgba(180,67,255,.18),inset 0 1px 0 rgba(255,255,255,.22)}
+.stat-box:nth-child(3){box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 35px rgba(45,255,224,.18),inset 0 1px 0 rgba(255,255,255,.22)}
+.stat-box:before{content:"";position:absolute;left:30px;right:30px;bottom:-20px;height:42px;border-radius:50%;filter:blur(2px);opacity:.8;background:radial-gradient(ellipse,rgba(70,140,255,.45),transparent 70%)}
+.stat-box:nth-child(2):before{background:radial-gradient(ellipse,rgba(190,75,255,.45),transparent 70%)}
+.stat-box:nth-child(3):before{background:radial-gradient(ellipse,rgba(45,255,224,.42),transparent 70%)}
+.stat-box:hover{transform:translateY(-10px) rotateX(7deg) rotateY(-6deg);border-color:rgba(255,255,255,.42)}
+.stat-icon{width:64px;height:64px;display:grid;place-items:center;border-radius:18px;font-size:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 25px rgba(255,255,255,.10)}
+.stat-box b{display:block;font-size:38px;line-height:1;font-weight:1000;letter-spacing:-.04em}
+.stat-box span{display:block;margin-top:8px;color:rgba(255,255,255,.66);font-size:15px;font-weight:850}
+.profile-actions{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:10px}
+.profile-btn{height:66px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;font-weight:1000;font-size:18px;border:1px solid rgba(255,255,255,.22);transition:.28s ease}
+.profile-btn.primary{background:#fff;color:#050505;box-shadow:0 24px 55px rgba(255,255,255,.13)}
+.profile-btn.primary:before{content:"▶";color:#f00}
+.profile-btn.secondary{background:rgba(255,255,255,.055);color:#fff}
+.profile-btn:hover{transform:translateY(-5px);box-shadow:0 25px 70px rgba(255,255,255,.13)}
+.profile-extra{width:min(1120px,88%);margin:0 auto 70px;display:grid;grid-template-columns:1fr 1.4fr;gap:0;border:1px solid rgba(255,255,255,.18);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 22px 70px rgba(0,0,0,.45);overflow:hidden}
+.extra-item{padding:28px 36px;display:flex;gap:20px;align-items:center}
+.extra-item:first-child{border-right:1px solid rgba(255,255,255,.16)}
+.extra-icon{font-size:34px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:0 0 30px rgba(150,90,255,.22)}
+.extra-item p{color:rgba(255,255,255,.62);font-weight:750;margin-bottom:6px}
+.extra-item b{font-size:23px}
+@media(max-width:1120px){.profile-wrap{grid-template-columns:1fr;gap:32px}.profile-photo-card{height:620px}.profile-title{white-space:normal}.profile-extra{grid-template-columns:1fr}.extra-item:first-child{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}}
+@media(max-width:620px){.profile-nav{height:auto;padding:18px}.profile-photo-card{height:520px}.profile-title{font-size:58px}.profile-story{font-size:17px}.profile-actions{grid-template-columns:1fr}.profile-stats{grid-template-columns:1fr}.profile-wrap{width:92%;gap:28px}}
+</style>
+
+
+
+
+
+
+
+
+<style id="youtube-auto-stats-css">
+.profile-btn.instagram{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;
+  height:58px !important;padding:0 24px !important;border-radius:999px !important;
+  background:rgba(255,255,255,.08) !important;color:#fff !important;border:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 45px rgba(0,0,0,.24) !important;
+  font-weight:1000 !important;text-decoration:none !important;transition:.28s ease !important;
+}
+.profile-btn.instagram::before{content:"" !important}
+.profile-btn.instagram svg{width:22px !important;height:22px !important;flex:0 0 auto !important}
+.profile-btn.instagram:hover{
+  transform:translateY(-4px) scale(1.02) !important;background:rgba(255,255,255,.14) !important;
+  border-color:rgba(255,255,255,.34) !important;box-shadow:0 0 28px rgba(255,255,255,.14),0 22px 55px rgba(0,0,0,.34) !important;
+}
+.stat-box b[data-youtube-stat].updated{animation:statPop .45s ease}
+@keyframes statPop{0%{transform:scale(.96);opacity:.72}100%{transform:scale(1);opacity:1}}
+</style>
+
+
+<style id="dynamic-polish-and-scroll-animations">
+/* Better scroll animations */
+.rg-animate{
+  opacity:0;
+  transform:translateY(34px) scale(.985);
+  filter:blur(8px);
+  transition:opacity .85s ease, transform .85s ease, filter .85s ease;
+  will-change:opacity, transform, filter;
+}
+.rg-animate.rg-show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+.rg-animate.rg-delay-1{transition-delay:.08s}
+.rg-animate.rg-delay-2{transition-delay:.16s}
+.rg-animate.rg-delay-3{transition-delay:.24s}
+.rg-animate.rg-delay-4{transition-delay:.32s}
+
+/* Dynamic/live feel for stats */
+.stat-box b[data-youtube-stat]{
+  transition:transform .35s ease, text-shadow .35s ease;
+}
+.stat-box b[data-youtube-stat].updated{
+  text-shadow:0 0 28px rgba(255,255,255,.32);
+}
+
+/* Smooth hover and active buttons */
+.btn,
+.profile-btn,
+.about-instagram,
+.video,
+.card{
+  -webkit-tap-highlight-color:transparent;
+}
+.btn,
+.profile-btn,
+.about-instagram{
+  cursor:pointer !important;
+}
+
+/* Active page polish */
+.profile-photo-card,
+.glass,
+.video,
+.card,
+.stat-box{
+  transform-style:preserve-3d;
+}
+
+/* Small floating background motion */
+.bg{
+  transition:transform .15s linear;
+}
+</style>
+
+
+<style id="count-up-animation-css">
+.stat-box b[data-youtube-stat]{
+  display:inline-block;
+  transition:transform .35s ease, text-shadow .35s ease, filter .35s ease;
+}
+.stat-box b[data-youtube-stat].counting{
+  text-shadow:0 0 30px rgba(255,255,255,.34);
+  filter:brightness(1.18);
+}
+.stat-box b[data-youtube-stat].counted{
+  animation:countPop .55s ease;
+}
+@keyframes countPop{
+  0%{transform:scale(.96)}
+  45%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+</style>
+
+
+<style id="member-spotlight-css">
+.members{
+  isolation:isolate;
+}
+.members:hover .card{
+  opacity:.38;
+  filter:brightness(.55) grayscale(.35) blur(.4px);
+  transform:scale(.985);
+}
+.members .card{
+  transition:
+    opacity .35s ease,
+    filter .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease !important;
+}
+.members .card:hover{
+  opacity:1 !important;
+  filter:brightness(1.14) grayscale(0) blur(0) !important;
+  transform:translateY(-18px) rotateX(7deg) rotateY(-7deg) scale(1.04) !important;
+  z-index:5;
+  border-color:rgba(255,255,255,.46) !important;
+  box-shadow:
+    0 45px 120px rgba(0,0,0,.78),
+    0 0 55px rgba(255,255,255,.18),
+    inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+.members .card:hover img{
+  transform:scale(1.11) !important;
+  filter:contrast(1.16) saturate(1.14) brightness(1.12) !important;
+}
+.members .card:hover .info h3{
+  text-shadow:0 0 26px rgba(255,255,255,.38);
+}
+</style>
+
+
+
+
+
+<style id="strong-3d-neon-hero-css">
+/* Stronger 3D Card Tilt + Neon Glow Border */
+.members{
+  perspective:1400px !important;
+}
+.members .card{
+  transform-style:preserve-3d !important;
+  will-change:transform, box-shadow, filter !important;
+  transition:
+    transform .18s ease,
+    box-shadow .28s ease,
+    border-color .28s ease,
+    filter .28s ease,
+    opacity .28s ease !important;
+}
+.members .card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  border-radius:34px;
+  pointer-events:none;
+  opacity:0;
+  background:
+    linear-gradient(120deg,
+      transparent 0%,
+      rgba(255,255,255,.12) 18%,
+      rgba(255,255,255,.42) 35%,
+      rgba(255,255,255,.10) 52%,
+      transparent 72%);
+  transform:translateX(-120%);
+  transition:opacity .25s ease;
+}
+.members .card:hover::after{
+  opacity:1;
+  animation:rgShine 1.1s ease forwards;
+}
+@keyframes rgShine{
+  to{transform:translateX(120%)}
+}
+.members .card:hover{
+  border-color:rgba(255,255,255,.72) !important;
+  box-shadow:
+    0 46px 130px rgba(0,0,0,.82),
+    0 0 0 1px rgba(255,255,255,.45),
+    0 0 42px rgba(255,255,255,.24),
+    0 0 90px rgba(255,255,255,.12) !important;
+}
+.members .card img{
+  transform:translateZ(0) scale(1.025);
+  will-change:transform, filter;
+}
+.members .card:hover img{
+  transform:translateZ(46px) scale(1.16) !important;
+  filter:contrast(1.2) saturate(1.18) brightness(1.12) !important;
+}
+.members .card .info{
+  transform:translateZ(45px);
+  transition:transform .25s ease, text-shadow .25s ease;
+}
+.members .card:hover .info{
+  transform:translateZ(78px) translateY(-4px);
+}
+.members .card:hover .info h3{
+  text-shadow:
+    0 0 18px rgba(255,255,255,.82),
+    0 0 42px rgba(255,255,255,.32) !important;
+}
+
+/* Floating Hero Text with 3D depth */
+.hero h1{
+  transform-style:preserve-3d;
+  animation:rgHeroFloat 5.2s ease-in-out infinite;
+  text-shadow:
+    0 2px 0 rgba(255,255,255,.14),
+    0 6px 0 rgba(255,255,255,.08),
+    0 16px 35px rgba(0,0,0,.78),
+    0 0 42px rgba(255,255,255,.25) !important;
+}
+.hero h1 span{
+  animation:rgHeroStrokeGlow 4s ease-in-out infinite;
+}
+@keyframes rgHeroFloat{
+  0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg)}
+  50%{transform:translateY(-14px) rotateX(2deg) rotateY(-2deg)}
+}
+@keyframes rgHeroStrokeGlow{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(255,255,255,.18))}
+  50%{filter:drop-shadow(0 0 28px rgba(255,255,255,.42))}
+}
+
+/* Button glow follows the new hero feel */
+.hero .btn:hover{
+  box-shadow:
+    0 0 35px rgba(255,255,255,.32),
+    0 22px 70px rgba(0,0,0,.52) !important;
+}
+</style>
+
+
+<style id="final-tune-no-shine-stats">
+/* Remove sweeping reflection on member cards */
+.members .card::after{
+  display:none !important;
+  animation:none !important;
+  opacity:0 !important;
+}
+
+/* Cleaner 3D member hover without the moving shine */
+.members .card:hover{
+  border-color:rgba(255,255,255,.64) !important;
+  box-shadow:
+    0 46px 130px rgba(0,0,0,.82),
+    0 0 0 1px rgba(255,255,255,.38),
+    0 0 42px rgba(255,255,255,.18) !important;
+}
+
+/* Stronger stat hover on member profile pages */
+.profile-stats{
+  perspective:1200px !important;
+}
+.stat-box{
+  cursor:default !important;
+  transform-style:preserve-3d !important;
+  transition:
+    transform .32s ease,
+    box-shadow .32s ease,
+    border-color .32s ease,
+    background .32s ease,
+    filter .32s ease !important;
+}
+.stat-box:hover{
+  transform:translateY(-10px) rotateX(7deg) rotateY(-5deg) scale(1.035) !important;
+  border-color:rgba(255,255,255,.50) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.05)) !important;
+  box-shadow:
+    0 38px 105px rgba(0,0,0,.72),
+    0 0 38px rgba(255,255,255,.16),
+    inset 0 1px 0 rgba(255,255,255,.32) !important;
+  filter:brightness(1.08) !important;
+}
+.stat-box:hover b{
+  transform:translateZ(35px) scale(1.04);
+  text-shadow:0 0 30px rgba(255,255,255,.35);
+}
+.stat-box:hover .stat-icon{
+  transform:translateZ(42px) scale(1.08);
+  box-shadow:0 0 28px rgba(255,255,255,.18);
+}
+.stat-box b,
+.stat-icon{
+  transition:transform .32s ease, text-shadow .32s ease, box-shadow .32s ease !important;
+}
+
+/* Count-up visual pop */
+.stat-box b[data-youtube-stat]{
+  display:inline-block !important;
+}
+.stat-box b[data-youtube-stat].counting{
+  text-shadow:0 0 30px rgba(255,255,255,.34);
+  filter:brightness(1.18);
+}
+.stat-box b[data-youtube-stat].counted{
+  animation:countPop .55s ease;
+}
+@keyframes countPop{
+  0%{transform:scale(.96)}
+  45%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+</style>
+
+</head>
+<body class="profile-page" data-youtube-handle="@NikaTMG">
+
+
+  <nav class="profile-nav">
+    <a href="index.html">← RIGHT GUYS</a>
+    <a href="https://www.youtube.com/@NikaTMG" target="_blank">YouTube ↗</a>
+  </nav>
+
+  <main class="profile-wrap">
+    <section class="profile-photo-card">
+      <img src="assets/nikatmg.jpg" alt="NIKA TMG">
+    </section>
+
+    <section class="profile-content">
+      <div class="profile-kicker">RIGHT GUYS MEMBER</div>
+      <h1 class="profile-title">NIKA TMG</h1>
+      
+<p class="profile-story">NikaTMG (ნიკუშა კალიჩავა) არის Right Guys Squad-ის ერთ-ერთი წევრი და ქართველი კონტენტ-კრეატორი, რომელიც YouTube-ზე 2016 წლიდან აქტიურობს. მისი არხი ერთ-ერთი ყველაზე ცნობილი ქართული Gaming & Entertainment არხია და წლების განმავლობაში მილიონობით ნახვა დააგროვა. NikaTMG განსაკუთრებით პოპულარული გახდა Minecraft-ის, GTA V-ის, Roblox-ის, Among Us-ის, PUBG-ისა და სხვა თამაშების ვიდეოებით. ასევე აქტიურად ქმნის რეაქციებს, ჩელენჯებს, ლაივ სტრიმებსა და გასართობ კონტენტს. 🏆 პოპულარული ვიდეოები რამდენიმე მილიონ ნახვას აჭარბებს, ხოლო არხი უკვე მრავალი წელია ქართული Gaming YouTube-ის ერთ-ერთ ყველაზე აქტიურ და ცნობილ არხად ითვლება.</p>
+
+
+      
+<div class="profile-stats">
+  <div class="stat-box">
+    <div class="stat-icon">🎬</div>
+    <div>
+      <b data-youtube-stat="videos">991+</b>
+      <span>ვიდეოების რაოდენობა</span>
+    </div>
+  </div>
+
+  <div class="stat-box">
+    <div class="stat-icon">👥</div>
+    <div>
+      <b data-youtube-stat="subscribers">517K+</b>
+      <span>გამომწერები</span>
+    </div>
+  </div>
+</div>
+
+
+      
+      <div class="profile-actions">
+        <a class="profile-btn primary" href="https://www.youtube.com/@NikaTMG" target="_blank">Visit YouTube Channel</a>
+        <a class="profile-btn instagram" href="https://www.instagram.com/nikushakalichava/" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0 1 20 7.75v8.5A3.75 3.75 0 0 1 16.25 20h-8.5A3.75 3.75 0 0 1 4 16.25v-8.5A3.75 3.75 0 0 1 7.75 4zm8.75 1a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 16.5 5zM12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6a3 3 0 0 1 0-6z"/></svg><span>@nikushakalichava</span></a>
+        <a class="profile-btn secondary" href="index.html#team">← Back to Squad</a>
+      </div>
+
+    </section>
+  </main>
+
+<script id="youtube-auto-stats">
+(() => {
+  const API_KEY = "AIzaSyB6CTTOdxl4_sGBKCxxYxhxhCPxKhj0dXk";
+  const HANDLE = document.body.dataset.youtubeHandle;
+
+  const compact = (value) => {
+    const n = Number(value || 0);
+    if (n >= 1000000000) return (n / 1000000000).toFixed(n >= 10000000000 ? 0 : 1).replace('.0','') + 'B+';
+    if (n >= 1000000) return (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace('.0','') + 'M+';
+    if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0','') + 'K+';
+    return String(n);
+  };
+
+  async function fetchStats(handle) {
+    const list = [handle, handle.replace('@','')];
+    for (const h of list) {
+      const url = `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(h)}&key=${API_KEY}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.items && data.items[0] && data.items[0].statistics) return data.items[0].statistics;
+    }
+    return null;
+  }
+
+  async function init() {
+    if (!HANDLE) return;
+    try {
+      const stats = await fetchStats(HANDLE);
+      if (!stats) return;
+
+      const subs = document.querySelector('[data-youtube-stat="subscribers"]');
+      const videos = document.querySelector('[data-youtube-stat="videos"]');
+      const views = document.querySelector('[data-youtube-stat="views"]');
+
+      if (subs && stats.hiddenSubscriberCount !== true) { subs.textContent = compact(stats.subscriberCount); subs.classList.add('updated'); if(window.RightGuysCountUp) window.RightGuysCountUp(subs); }
+      if (videos) { videos.textContent = compact(stats.videoCount); videos.classList.add('updated'); if(window.RightGuysCountUp) window.RightGuysCountUp(videos); }
+      if (views) { views.textContent = compact(stats.viewCount); views.classList.add('updated'); if(window.RightGuysCountUp) window.RightGuysCountUp(views); }
+    } catch(e) {
+      console.warn("YouTube stats failed:", e);
+    }
+  }
+  init();
+})();
+</script>
+
+
+<script id="dynamic-scroll-interactions">
+(() => {
+  const addAnimation = () => {
+    const selectors = [
+      '.hero .badge',
+      '.hero h1',
+      '.hero .actions',
+      '.section .kicker',
+      '.section .title',
+      '.glass',
+      '.card',
+      '.video',
+      '.cta',
+      '.profile-photo-card',
+      '.profile-kicker',
+      '.profile-title',
+      '.profile-story',
+      '.stat-box',
+      '.profile-actions'
+    ];
+
+    const items = [];
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, index) => {
+        if (!el.classList.contains('rg-animate')) {
+          el.classList.add('rg-animate');
+          el.classList.add('rg-delay-' + ((index % 4) + 1));
+          items.push(el);
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('rg-show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.rg-animate').forEach(el => observer.observe(el));
+  };
+
+  const parallax = () => {
+    const bg = document.querySelector('.bg');
+    if (!bg) return;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        bg.style.transform = `scale(1.03) translateY(${window.scrollY * 0.035}px)`;
+        ticking = false;
+      });
+    }, { passive:true });
+  };
+
+  const buttonRipple = () => {
+    document.querySelectorAll('.btn, .profile-btn, .about-instagram').forEach(btn => {
+      btn.addEventListener('pointerdown', () => {
+        btn.style.transform = 'scale(.97)';
+        setTimeout(() => btn.style.transform = '', 150);
+      });
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    addAnimation();
+    parallax();
+    buttonRipple();
+  });
+})();
+</script>
+
+
+<script id="profile-content-data" type="application/json">
+{
+  "note": "Profile text/stat cards stay visible without JavaScript, while YouTube statistics update dynamically via youtube-auto-stats."
+}
+</script>
+
+
+
+
+
+
+
+
+<script id="strong-3d-tilt-js">
+(() => {
+  const cards = document.querySelectorAll('.members .card');
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    let raf = null;
+
+    const reset = () => {
+      card.style.transform = '';
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '50%');
+    };
+
+    card.addEventListener('mousemove', (e) => {
+      if (raf) cancelAnimationFrame(raf);
+
+      raf = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const px = x / rect.width;
+        const py = y / rect.height;
+
+        const rotateY = (px - 0.5) * 20;
+        const rotateX = (0.5 - py) * 20;
+
+        const shadowX = (px - 0.5) * 28;
+        const shadowY = (py - 0.5) * 28;
+
+        card.style.transform =
+          `translateY(-20px) scale(1.045) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+        card.style.boxShadow =
+          `${-shadowX}px ${36 - shadowY}px 120px rgba(0,0,0,.78),
+           0 0 0 1px rgba(255,255,255,.55),
+           0 0 58px rgba(255,255,255,.22)`;
+      });
+    });
+
+    card.addEventListener('mouseleave', reset);
+  });
+})();
+</script>
+
+
+<script id="count-up-animation-js">
+(() => {
+  const parseStat = (text) => {
+    const clean = String(text || '').trim().replace(/,/g, '');
+    const match = clean.match(/([0-9]+(?:\.[0-9]+)?)([KMB])?\+?/i);
+    if (!match) return null;
+    let value = parseFloat(match[1]);
+    const suffix = (match[2] || '').toUpperCase();
+    if (suffix === 'K') value *= 1000;
+    if (suffix === 'M') value *= 1000000;
+    if (suffix === 'B') value *= 1000000000;
+    return { value, suffix, hasPlus: clean.includes('+') };
+  };
+
+  const formatStat = (num, suffix, hasPlus) => {
+    let value = num;
+    if (suffix === 'K') value = num / 1000;
+    if (suffix === 'M') value = num / 1000000;
+    if (suffix === 'B') value = num / 1000000000;
+    const decimals = value < 10 && suffix ? 1 : 0;
+    return value.toFixed(decimals).replace('.0','') + suffix + (hasPlus ? '+' : '');
+  };
+
+  const animateNumber = (el, target, suffix, hasPlus) => {
+    if (!el || el.dataset.countAnimated === 'true') return;
+    el.dataset.countAnimated = 'true';
+    el.classList.add('counting');
+    const duration = 1300;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = formatStat(current, suffix, hasPlus);
+      if (progress < 1) requestAnimationFrame(step);
+      else {
+        el.textContent = formatStat(target, suffix, hasPlus);
+        el.classList.remove('counting');
+        el.classList.add('counted');
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
+  const run = () => {
+    const stats = document.querySelectorAll('.stat-box b[data-youtube-stat]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const parsed = parseStat(entry.target.textContent);
+        if (parsed) animateNumber(entry.target, parsed.value, parsed.suffix, parsed.hasPlus);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold:.35 });
+    stats.forEach(el => observer.observe(el));
+  };
+
+  document.addEventListener('DOMContentLoaded', run);
+  window.RightGuysCountUp = (el) => {
+    const parsed = parseStat(el.textContent);
+    if (parsed) {
+      el.dataset.countAnimated = 'false';
+      animateNumber(el, parsed.value, parsed.suffix, parsed.hasPlus);
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
